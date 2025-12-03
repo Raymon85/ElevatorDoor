@@ -1,5 +1,5 @@
-﻿namespace ElevatorDoor;
-
+﻿namespace ElevatorDoor
+{
     public enum DoorState
     {
         Closed,
@@ -7,59 +7,64 @@
         Open,
         Closing
     }
+
     public class ElevatorDoor
     {
-    public DoorState State { get; private set; }
-    public bool SensorDetected { get; private set; }
-    
-    
-    public ElevatorDoor()
-    {
-        State = DoorState.Closed;
-        SensorDetected = false;
-    }
-    public void Open()
+        public DoorState State { get; private set; }
+
+        public bool SensorDetected { get; private set; }
+
+        public ElevatorDoor()
+        {
+            State = DoorState.Closed;
+            SensorDetected = false;
+        }
+
+        public void Open()
         {
             if (State == DoorState.Closed)
             {
-                State = DoorState.Opening;         
+                State = DoorState.Opening;
             }
         }
-    public void Close()
+
+        public void Close()
         {
             if (State == DoorState.Open && !SensorDetected)
             {
-            State = DoorState.Closing;
+                State = DoorState.Closing;
             }
         }
-    
-    public void CompleteOpen()
+
+        public void CompleteOpen()
         {
             if (State == DoorState.Opening)
             {
                 State = DoorState.Open;
             }
-    }   
-    public void CompleteClose()
+        }
+
+        public void CompleteClose()
         {
             if (State == DoorState.Closing)
             {
                 State = DoorState.Closed;
             }
-        } 
-    public void TriggerSensor()
+        }
+
+        public void TriggerSensor()
         {
             SensorDetected = true;
+
             if (State == DoorState.Closing)
             {
                 State = DoorState.Opening;
             }
-    }
-    public void ClearSensor()
-    {
-        SensorDetected = false;
-    }
+        }
 
+        public void ClearSensor()
+        {
+            SensorDetected = false;
+        }
     }
-
-
+}
